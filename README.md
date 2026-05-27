@@ -1,7 +1,14 @@
-# 🛡️ FactShield — Gemini-Powered PDF Fact Checker
+# 🛡️ Fact-Checking Web App
 
-Verify factual claims in any PDF using **Gemini 3.5 Flash's extensive internal knowledge base**.  
-Uses smart batch-processing to verify multiple claims in a single API call, bypassing harsh rate limits.
+**The Objective:** An automated "Fact-Checking Web App" acting as a "Truth Layer". It reads marketing PDFs, extracts claims, cross-references them against live web data, and flags inaccuracies or outdated stats.
+
+---
+
+## 🎯 Core Features (As per Requirements)
+
+1. **Extract:** Identifies specific claims (stats, dates, financial/technical figures) from any uploaded PDF using `pdfplumber` and Gemini 3.5 Flash.
+2. **Verify:** Cross-references claims against live web data and Gemini's massive, up-to-date internal knowledge base to confirm accuracy. 
+3. **Report:** Flags each claim as **Verified** (matches data), **Inaccurate** (e.g., outdated stats), or **False** (no evidence found).
 
 ---
 
@@ -19,7 +26,7 @@ PDF Upload
     │
     ▼  (Batched Request)
 [Gemini 3.5 Flash]
- → verifies all claims at once using internal knowledge
+ → verifies all claims at once using live data / internal knowledge
  → judges claim vs reality
  → returns: verdict + confidence + explanation + correction
     │
@@ -44,9 +51,9 @@ Result: Lightning fast verifications, zero rate-limit errors, and seamless opera
 
 | | Verdict | Meaning |
 |---|---|---|
-| ✅ | Verified | Internal knowledge confirms the claim |
-| ⚠️ | Inaccurate | Partially right but outdated / wrong number — correction provided |
-| ❌ | False | Knowledge contradicts the claim — correction provided |
+| ✅ | Verified | Matches live data / Knowledge confirms the claim |
+| ⚠️ | Inaccurate | Partially right but outdated stats / wrong number — correction provided |
+| ❌ | False | No evidence found / Knowledge contradicts the claim — correction provided |
 | ❓ | Unverifiable | Not enough credible evidence found |
 
 ---
